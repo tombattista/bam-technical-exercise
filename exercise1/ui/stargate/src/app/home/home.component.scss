@@ -1,0 +1,216 @@
+/ ACTS Professional Theme Variables
+:host {
+  --primary-blue: #1a365d;
+  --accent-gold: #c5a059;
+  --success-green: #2d6a4f;
+  --bg-subtle: #f8fafc;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+
+  display: block;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg-subtle);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.acts-container {
+  max-width: 900px;
+  margin: 0 auto;
+
+  .search-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+      color: var(--primary-blue);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+
+      input {
+        width: 100%;
+        max-width: 400px;
+        padding: 0.8rem 1.2rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: var(--transition);
+
+        &:focus {
+          outline: none;
+          border-color: var(--accent-gold);
+          box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+        }
+      }
+
+      button {
+        padding: 0.8rem 1.5rem;
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+
+        &:hover:not(:disabled) {
+          background: #2c5282;
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Progress Bar Logic
+.progress-bar {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent-gold);
+    width: 30%;
+    animation: loading-slide 1.5s infinite ease-in-out;
+  }
+}
+
+// Card & Profile Styles
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+  border-left: 5px solid var(--primary-blue);
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 1rem;
+
+    h2 { margin: 0; color: var(--primary-blue); }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+
+    .stat {
+      label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #718096;
+        letter-spacing: 1px;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      p { font-weight: 600; font-size: 1.1rem; margin: 0; color: #2d3748; }
+    }
+  }
+}
+
+// Status Badges
+.badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #ebf8ff;
+  color: #2b6cb0;
+
+  &.retired {
+    background: #fff5f5;
+    color: #c53030;
+  }
+}
+
+// Timeline History
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e2e8f0;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: -2.35rem;
+      top: 0.4rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--accent-gold);
+    }
+
+    .date-column {
+      font-weight: 700;
+      color: #718096;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .content-column {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+
+      h4 { margin: 0 0 0.5rem 0; color: var(--primary-blue); }
+      p { margin: 0; font-size: 0.95rem; color: #4a5568; }
+      small { color: #a0aec0; }
+
+      .current-tag {
+        color: var(--success-green);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+      }
+    }
+  }
+}
+
+@keyframes loading-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #718096;
+  font-style: italic;
+}

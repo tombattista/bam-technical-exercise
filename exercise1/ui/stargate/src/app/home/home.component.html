@@ -1,0 +1,82 @@
+<div class="acts-container">
+  <!-- Search Section -->
+  <header class="search-header">
+    <h1>Astronaut Career Tracking System</h1>
+    <div class="search-bar">
+      <input #nameInput type="text"
+             placeholder="Search Astronaut by Full Name..."
+             (keyup.enter)="onSearch(nameInput.value)">
+      <button (click)="onSearch(nameInput.value)" [disabled]="isLoading">
+        @if (isLoading) { <span class="spinner"></span> }
+        @else { Search }
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress/Loading State -->
+  @if (isLoading) {
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  }
+
+  <main class="results-area">
+    @if (result?.person) {
+      <!-- Current Status Card -->
+      <section class="card profile-card">
+        <div class="card-header">
+          <h2>{{ result.person.name }}</h2>
+          <span class="badge" [class.retired]="result.person.currentDutyTitle === 'RETIRED'">
+            {{ result.person.currentDutyTitle === 'RETIRED' ? 'Retired' : 'Active Duty' }}
+          </span>
+        </div>
+
+        <div class="grid">
+          <div class="stat">
+            <label>Current Rank</label>
+            <p>{{ result.person.currentRank || 'N/A' }}</p>
+          </div>
+          <div class="stat">
+            <label>Duty Title</label>
+            <p>{{ result.person.currentDutyTitle || 'None' }}</p>
+          </div>
+          <div class="stat">
+            <label>Career Duration</label>
+            <p>{{ result.person.careerStartDate | date }} —
+               {{ result.person.careerEndDate ? (result.person.careerEndDate | date) : 'Present' }}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Career History (Duties) -->
+      <section class="duty-history">
+        <h3>Astronaut Assignment History</h3>
+        <div class="timeline">
+          @for (duty of result.astronautDuties; track duty.id) {
+            <div class="timeline-item">
+              <div class="date-column">
+                {{ duty.dutyStartDate | date:'MMM yyyy' }}
+              </div>
+              <div class="content-column">
+                <h4>{{ duty.dutyTitle }}</h4>
+                <p>Rank at Assignment: {{ duty.rank }}</p>
+                @if (duty.dutyEndDate) {
+                  <small>Completed: {{ duty.dutyEndDate | date }}</small>
+                } @else {
+                  <small class="current-tag">Current Assignment</small>
+                }
+              </div>
+            </div>
+          } @empty {
+            <p class="empty-state">No astronaut assignments found for this person.</p>
+          }
+        </div>
+      </section>
+    } @else if (hasSearched && !isLoading) {
+      <div class="empty-state card">
+        <p>No records found for "{{ nameInput.value }}".</p>
+      </div>
+    }
+  </main>
+</div>
